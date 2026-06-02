@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Tool caches
+.cache/
+.ipynb_checkpoints/
+
+# Local scratch work
+temp/
+temp_agent2/
