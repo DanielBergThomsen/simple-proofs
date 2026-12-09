@@ -1,2 +1,1 @@
-"""Shared SDP helpers for the example notebooks."""
-
+"""Certificate SDPs, sparsity heuristics and figures for the example notebooks."""

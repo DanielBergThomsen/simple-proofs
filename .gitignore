@@ -5,8 +5,5 @@ __pycache__/
 
 # Tool caches
 .cache/
+.ruff_cache/
 .ipynb_checkpoints/
-
-# Local scratch work
-temp/
-temp_agent2/

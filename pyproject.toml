@@ -1,0 +1,48 @@
+[project]
+name = "simple-proofs"
+version = "0.1.0"
+description = "Numerical examples for Finding Simple Proofs for First-Order Optimization"
+readme = "README.md"
+requires-python = ">=3.11,<3.15"
+dependencies = [
+    "cvxpy==1.8.2",
+    "ipykernel==7.2.0",
+    "ipython==9.18.1",
+    "ipywidgets>=8.1,<9",
+    "matplotlib==3.10.9",
+    "mosek==11.1.11",
+    "nbconvert==7.17.1",
+    "numpy==2.4.4",
+    "tqdm>=4.66,<5",
+]
+
+[dependency-groups]
+dev = [
+    "basedpyright==1.39.7",
+    "ruff==0.15.16",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py311"
+line-length = 110
+include = ["paper_examples/*.py"]
+
+[tool.ruff.lint]
+select = ["ALL"]
+ignore = ["D203", "D213", "COM812", "PLR0913", "PLR2004"]
+
+[tool.basedpyright]
+pythonVersion = "3.11"
+typeCheckingMode = "standard"
+venvPath = "."
+venv = ".venv"
+include = ["paper_examples"]
+
+# Keep L and L_hat consistent with the mathematical notation in the paper.
+[tool.ruff.lint.per-file-ignores]
+"paper_examples/gd.py" = ["N803", "N806"]
+"paper_examples/fgm.py" = ["N803"]
+"paper_examples/certificates.py" = ["N803"]
