@@ -11,6 +11,11 @@ First-Order Optimization."
 - `fast_gradient_method.ipynb`: certificate sparsification for the fast gradient method on
   smooth convex functions. Generates the active hypothesis tables and the hypothesis
   complexity comparison. Writes to `generated/` and `figures/fgm_cardinality_combined.*`.
+- `hypothesis_expansion.ipynb`: effect of expanding the hypothesis set.
+  Exhaustively compares the minimum hypothesis complexity of the $N$-step
+  gradient descent certificate ($N = 1, 2, 3$, tight performance bound) over the
+  interpolation inequalities alone and expanded with the cocoercivity
+  inequalities.
 - `paper_examples/`: method definitions, shared interpolation and certificate
   routines, sparsification heuristics, and plotting helpers.
 
@@ -51,10 +56,12 @@ verification, then execute the notebooks:
 uv run python -m paper_examples.verify_fgm
 uv run jupyter nbconvert --to notebook --execute gradient_descent.ipynb --inplace --ExecutePreprocessor.timeout=-1
 uv run jupyter nbconvert --to notebook --execute fast_gradient_method.ipynb --inplace --ExecutePreprocessor.timeout=-1
+uv run jupyter nbconvert --to notebook --execute hypothesis_expansion.ipynb --inplace --ExecutePreprocessor.timeout=-1
 ```
 
 The notebook commands update the saved outputs in place and disable the
-per-cell timeout to allow the exhaustive searches to finish.
+per-cell timeout to allow the exhaustive searches to finish. The
+hypothesis-expansion notebook can take over an hour.
 
 Figures end up in `figures/`, tables and saved numerical results in `generated/`.
 See the paper for the experimental setup.
